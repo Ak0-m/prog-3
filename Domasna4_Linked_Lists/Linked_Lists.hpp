@@ -30,13 +30,17 @@ class SLL
 
 class CLL
 {
+    private:
+    SLLNode* tail;
 
+  public:
+    CLL();
+    void print();
+    void addNode(int val, int idx = INT_MAX);
+    bool removeByIdx(int idx);
+    void removeByVal(int value, bool removeJustOne = true);
+    ~CLL();
 };
-
-class DLL
-{
-    
-};   
 
 class DLLNode
 {
@@ -48,3 +52,9 @@ class DLLNode
   public:
     DLLNode(int val, DLLNode *nx = nullptr, DLLNode *pr = nullptr);
 };
+
+class DLL
+{
+};   
+
+
