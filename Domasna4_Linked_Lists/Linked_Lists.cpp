@@ -24,6 +24,16 @@ SLL::SLL() : start(nullptr)
 {
 }
 
+SLLNode *SLL::gStart()
+{
+    return this->start;
+}
+
+void SLL::sStart(SLLNode *p)
+{
+    start = p;
+}    
+
 void SLL::print()
 {
     SLLNode *p = this->start;
@@ -152,6 +162,16 @@ SLL::~SLL()
 CLL::CLL() : tail(nullptr)
 {
 }
+
+SLLNode *CLL::gTail()
+{
+    return this->tail;
+}
+
+void CLL::sTail(SLLNode *p)
+{
+    tail = p;
+}    
 
 void CLL::print()
 {
@@ -346,6 +366,15 @@ void DLLNode::cprev(DLLNode *n)
 DLL::DLL() : start(nullptr)
 {
 }
+
+DLLNode *DLL::gStart()
+{
+    return this->start;
+}
+void DLL::sStart(DLLNode *p)
+{
+    start = p; 
+}           
 
 void DLL::print()
 {

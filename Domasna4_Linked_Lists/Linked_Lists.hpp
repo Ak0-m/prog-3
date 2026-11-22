@@ -21,6 +21,8 @@ class SLL
 
   public:
     SLL();
+    SLLNode *gStart();
+    void sStart(SLLNode *p);
     void print();
     void addNode(int val, int idx = INT_MAX);
     bool removeByIdx(int idx);
@@ -35,6 +37,8 @@ class CLL
 
   public:
     CLL();
+    SLLNode *gTail();
+    void sTail(SLLNode *p);
     void print();
     void addNode(int val, int idx = INT_MAX);
     bool removeByIdx(int idx);
@@ -65,6 +69,8 @@ class DLL
 
   public:
     DLL();
+    DLLNode *gStart();
+    void sStart(DLLNode *p);
     void print();
     void addNode(int val, int idx = INT_MAX);
     bool removeByIdx(int idx);
