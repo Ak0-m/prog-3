@@ -17,7 +17,7 @@ class SLLNode
 class SLL
 {
   private:
-    SLLNode* start;
+    SLLNode *start;
 
   public:
     SLL();
@@ -30,8 +30,8 @@ class SLL
 
 class CLL
 {
-    private:
-    SLLNode* tail;
+  private:
+    SLLNode *tail;
 
   public:
     CLL();
@@ -51,10 +51,23 @@ class DLLNode
 
   public:
     DLLNode(int val, DLLNode *nx = nullptr, DLLNode *pr = nullptr);
+    int gval();
+    DLLNode *gnext();
+    DLLNode *gprev();
+    void cnext(DLLNode *n);
+    void cprev(DLLNode *n);
 };
 
 class DLL
 {
-};   
+  private:
+    DLLNode *start;
 
-
+  public:
+    DLL();
+    void print();
+    void addNode(int val, int idx = INT_MAX);
+    bool removeByIdx(int idx);
+    void removeByVal(int value, bool removeJustOne = true);
+    ~DLL();
+};

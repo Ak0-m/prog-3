@@ -1,5 +1,5 @@
 #include "Linked_Lists.hpp"
-#include "iostream"
+#include <iostream>
 
 SLLNode::SLLNode(int val, SLLNode *next) : val(val), next(next)
 {
@@ -292,7 +292,7 @@ void CLL::removeByVal(int val, bool removeJustOne)
             this->tail = pred;
         }
         delete n;
-    }    
+    }
 }
 
 CLL::~CLL()
@@ -303,15 +303,191 @@ CLL::~CLL()
     }
 
     SLLNode *p = this->tail->gnext();
-    SLLNode *next = this->tail->gnext()->gnext();
+    tail->cnext(nullptr);
+    SLLNode *next;
 
-    while (next != this->tail)
+    while (p)
     {
         next = p->gnext();
         delete p;
         p = next;
     }
+}
 
-    delete next;
-    this->tail = nullptr;
+DLLNode::DLLNode(int val, DLLNode *nx, DLLNode *pr) : val(val), next(nx), prev(pr)
+{
+}
+
+int DLLNode::gval()
+{
+    return this->val;
+}
+
+DLLNode *DLLNode::gnext()
+{
+    return this->next;
+}
+
+DLLNode *DLLNode::gprev()
+{
+    return this->prev;
+}
+
+void DLLNode::cnext(DLLNode *n)
+{
+    this->next = n;
+}
+
+void DLLNode::cprev(DLLNode *n)
+{
+    this->prev = n;
+}
+
+DLL::DLL() : start(nullptr)
+{
+}
+
+void DLL::print()
+{
+    DLLNode *p = this->start;
+
+    while (p)
+    {
+        std::cout << p->gval() << " <-> ";
+        p = p->gnext();
+    }
+    std::cout << "NULL\n";
+}
+
+void DLL::addNode(int val, int idx)
+{
+    DLLNode *p = this->start;
+    int i = 0;
+
+    DLLNode *n = new DLLNode(val);
+
+    if (!start)
+    {
+        this->start = n;
+        return;
+    }
+    if (idx == -1)
+    {
+        this->start->cprev(n);
+        n->cnext(start);
+        this->start = n;
+        return;
+    }
+
+    while (p->gnext() && i < idx)
+    {
+        p = p->gnext();
+        ++i;
+    }
+
+    n->cnext(p->gnext());
+    n->cprev(p);
+    if (p->gnext())
+    {
+        p->gnext()->cprev(n);
+    }
+    p->cnext(n);
+}
+
+bool DLL::removeByIdx(int idx)
+{
+    DLLNode *p = this->start;
+
+    if (!p)
+    {
+        return false;
+    }
+
+    if (idx == 0)
+    {
+        this->start = p->gnext();
+        if (this->start)
+        {
+            this->start->cprev(nullptr);
+        }
+        delete p;
+        return true;
+    }
+
+    int i = 0;
+
+    while (p->gnext() && i < idx - 1)
+    {
+        p = p->gnext();
+        ++i;
+    }
+
+    if (i == idx - 1 && p->gnext())
+    {
+        DLLNode *deleted = p->gnext();
+        p->cnext(p->gnext()->gnext());
+        if (p->gnext())
+        {
+            p->gnext()->cprev(p);
+        }
+        delete deleted;
+        return true;
+    }
+
+    return false;
+}
+
+void DLL::removeByVal(int val, bool removeJustOne)
+{
+    DLLNode *p = this->start;
+
+    while (p)
+    {
+        if (p->gval() == val)
+        {
+            if (p == this->start)
+            {
+                this->start = p->gnext();
+                if (p->gnext())
+                {
+                    p->gnext()->cprev(nullptr);
+                }
+                delete p;
+                if (removeJustOne)
+                {
+                    return;
+                }
+                p = this->start;
+                continue;
+            }
+            else
+            {
+                p->gprev()->cnext(p->gnext());
+                if (p->gnext())
+                {
+                    p->gnext()->cprev(p->gprev());
+                }
+                DLLNode *d = p;
+                p = p->gprev();
+                delete d;
+                if (removeJustOne)
+                {
+                    return;
+                }
+            }
+        }
+        p = p->gnext();
+    }
+}
+
+DLL::~DLL()
+{
+    DLLNode *p = this->start;
+
+    while (p)
+    {
+        DLLNode *next = p->gnext();
+        delete p;
+        p = next;
+    }
 }
